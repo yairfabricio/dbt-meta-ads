@@ -1,0 +1,14 @@
+version: 2
+
+sources: 
+  - name: "campaign"
+    description: "Tabla de campañas"
+    schema: public
+    tables:
+      - name: campaign
+
+  - name: "ad"
+    description: "Tabla de anuncios"
+    schema: public
+    tables:
+      - name: ads

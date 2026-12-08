@@ -1,0 +1,12 @@
+.env
+**/.env
+.venv/
+dbt-env/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+logs/
+olap_meta/target/
+olap_meta/dbt_packages/
+olap_meta/logs/
+tv.1.pbix

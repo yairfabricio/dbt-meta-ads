@@ -1,0 +1,129 @@
+version: 2
+
+models:
+  - name: fact_campaign
+    description: Fact table for campaign data
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - campaign_id
+            - date
+    columns:
+      - name: campaign_id
+        description: Campaign ID
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('dim_campaign')
+              field: campaign_id
+
+      - name: date
+        description: Date
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('dim_date')
+              field: date_id
+      - name: spend
+        description: Spend
+      - name: impressions
+        description: Impressions
+      - name: reach
+        description: Reach
+      - name: video_25pct
+        description: Video 25pct
+      - name: clicks_all
+        description: Clicks all
+      - name: link_clicks
+        description: Link clicks
+      - name: ctr
+        description: CTR
+      - name: unique_link_clicks_ctr
+        description: Unique link clicks CTR
+      - name: messaging_started
+        description: Messaging started
+      - name: two_way_conversations
+        description: Two way conversations
+  - name: fact_ad
+    description: Fact table for ad data
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - ad_id
+            - date_start
+    columns:
+      - name: ad_id
+        description: Ad ID
+      - name: date_start
+        description: Date start
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('dim_date')
+              field: date_id
+      - name: campaign_id
+        description: Campaign ID
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('dim_campaign')
+              field: campaign_id
+      - name: impressions
+        description: Impressions
+      - name: video_plays
+        description: Video plays
+      - name: video_3s_views
+        description: Video 3s views
+      - name: video_100pct_views
+        description: Video 100pct views
+      - name: retention_3s_pct
+        description: Retention 3s pct
+      - name: retention_complete_pct
+        description: Retention complete pct
+      - name: thruplay
+        description: Thruplay
+      - name: curve_3s_pct_api
+        description: Curve 3s pct api
+  - name: dim_date
+    description: Dimension table for date data
+    columns:
+      - name: date_id
+        description: Date ID
+        test:
+          - unique
+          - not_null
+      - name: year
+        description: Year
+      - name: month
+        description: Month
+      - name: month_name
+        description: Month name
+      - name: quarter
+        description: Quarter
+      - name: week_of_year
+        description: Week of year
+      - name: day_of_week
+        description: Day of week
+      - name: day_name
+        description: Day name
+      - name: is_weekend
+        description: Is weekend
+      - name: is_holiday
+        description: Is holiday
+      - name: holiday_name
+        description: Holiday name
+  - name: dim_campaign
+    description: Dimension table for campaign data
+    columns:
+      - name: campaign_id
+        description: Campaign ID
+        data_tests:
+          - not_null
+          - unique
+      - name: account_id
+        description: Account ID
+      - name: campaign_name
+        description: Campaign name
+
+  
+  
